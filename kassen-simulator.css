@@ -1,0 +1,41 @@
+/*
+ * Kassen-Simulator – Gestaltung
+ * Farben stehen als Variablen in :root (Blau = Versicherung/Kasse, Rot = Kosten, Grün = Überschuss).
+ * Die Schriftgröße passt sich der Fensterbreite an (clamp), damit alles am Beamer lesbar bleibt.
+ */
+:root{--ink:#1d1d1f;--muted:#5b6270;--line:#d7dce3;--bg:#f6f7f9;--card:#fff;--blue:#2E5C8A;--red:#B03A2E;--green:#2E7D4F;--orange:#C66A12;--violet:#6B4F8A;--grey:#9AA3AE}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",Calibri,Carlito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:clamp(16px,1.25vw,24px)}
+header{display:flex;align-items:center;gap:1.2em;padding:.55em 1.2em;background:var(--blue);color:#fff}
+header h1{font-size:1.25em;margin:0;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:.4em;margin-left:auto}
+nav button,.btn{font:inherit;border:0;border-radius:.5em;padding:.45em .9em;cursor:pointer}
+nav button{background:rgba(255,255,255,.15);color:#fff}nav button.on{background:#fff;color:var(--blue);font-weight:700}
+main{padding:1em 1.2em}
+.tab{display:none}.tab.on{display:block}
+.row{display:flex;gap:1em;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8em;padding:.8em 1em}
+.lead{font-size:1.15em;margin:.1em 0 .6em}
+.sizes{display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:.7em}
+.sizes button{font:inherit;background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:.6em;padding:.4em .8em;cursor:pointer}
+.sizes button.on{background:var(--blue);color:#fff;font-weight:700}
+.btn{background:var(--blue);color:#fff;font-weight:600}.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn.warn{background:var(--red)}
+.controls{display:flex;gap:.6em;flex-wrap:wrap;align-items:center;margin:.6em 0}
+.big{font-size:2.3em;font-weight:800;line-height:1.05}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;margin-top:.6em}
+.kpi{background:var(--bg);border-radius:.6em;padding:.5em .7em}.kpi b{display:block;font-size:1.5em}.kpi span{color:var(--muted);font-size:.85em}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:.4em 1em;font-size:.85em;color:var(--muted);margin:.3em 0}
+.legend i{display:inline-block;width:.85em;height:.85em;border-radius:50%;margin-right:.3em;vertical-align:-.05em}
+#viz{width:100%;height:auto;display:block}
+.hidden .reveal{filter:blur(14px);user-select:none}
+.note{font-size:.8em;color:var(--muted)}
+.ctl{margin:.55em 0}.ctl label{display:flex;justify-content:space-between;gap:1em;font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--blue);height:1.6em}
+.ctl .hint{font-size:.8em;color:var(--muted)}
+.seg{display:flex;gap:.4em;flex-wrap:wrap}.seg button{font:inherit;font-size:.9em;background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:.6em;padding:.35em .6em;cursor:pointer}.seg button.on{background:var(--blue);color:#fff}
+table.t{border-collapse:collapse;width:100%;font-size:.95em}table.t td,table.t th{border-bottom:1px solid var(--line);padding:.35em .4em;text-align:right}table.t th:first-child,table.t td:first-child{text-align:left}
+dialog{max-width:70em;border:0;border-radius:.8em;padding:1.2em 1.4em;font-size:.8em}dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog li{margin:.3em 0}dialog a{color:var(--blue);word-break:break-all}
+details{margin-top:.5em}summary{cursor:pointer;color:var(--blue);font-weight:600}
+.keys{font-size:.75em;color:rgba(255,255,255,.8);white-space:nowrap}
